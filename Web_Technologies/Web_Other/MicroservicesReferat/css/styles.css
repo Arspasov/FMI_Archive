@@ -1,0 +1,171 @@
+* {
+    font-family: Arial, Helvetica, sans-serif;
+    color:rgb(255, 255, 255);
+}
+html {
+    scroll-behavior: smooth;
+}
+html::-webkit-scrollbar, ul.navigation::-webkit-scrollbar {
+    width: 20px;
+}
+
+html::-webkit-scrollbar-thumb, ul.navigation::-webkit-scrollbar-thumb {
+    background-color: #393c42;
+    border-radius: 15px;
+}
+
+.divider {
+    margin-top: 20px;
+}
+
+body {
+    background-color: #439288;
+    margin: 0;
+}
+
+h1 {
+    margin-bottom: 25px;
+    margin-top: 0px;
+}
+
+header {
+    padding-top: 10px;
+}
+
+li {
+    padding: 1em;
+}
+
+.title {
+    text-align: center;
+    font-style: italic;
+    font-size : 3rem;
+}
+
+section {
+    margin-top: 5rem;
+}
+
+.main-content {
+    margin-left: 32%;
+    margin-right: 5%;
+    line-height: 2em;
+    padding-top: 100px;
+}
+
+.section-title {
+    font-size: 2rem;
+}
+
+a:visited, a:link {
+    text-decoration: none;
+    color: #b4b8c1;
+}
+
+a:hover {
+    text-decoration: none;
+    color: #636399;
+}
+
+
+.nav-parent {
+    font-size: 19px;
+}
+
+.nav-child {
+    margin-left: 0.5rem;
+    font-size: 16px;
+}
+.navigation {
+    position: fixed;
+    top:auto;
+    max-width: 25%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #20454d;
+    font-weight: bold;
+    overflow: auto;
+    border-top : 0;
+    border-left: 0;
+    border-bottom: 0;
+}
+ul.navigation {
+    margin-top:0;
+    height: 100%;
+    list-style-type: none;
+    padding-left: 20px;
+    gap: 2px;
+
+}
+.sources-section {
+    margin-bottom: 10%;
+}
+
+a.sources-link:visited {
+    color: #1cb0d7;
+}
+
+a.sources-link:hover {
+    color:orange;
+}
+.main-content-list {
+    margin: 2rem;
+}
+
+.mini-section-title {
+    font-size: 1.55em;
+}
+
+
+figure {
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+    
+}
+
+.resource_link{
+    vertical-align: super;
+    font-size: smaller;
+}
+
+@media only screen and (max-width: 768px) {
+    ul.navigation {
+        display: none;
+    }
+    
+    .main-content {
+        margin: 0;
+        padding: 10px;
+    }
+}
+
+@media only screen and (min-width: 2400px) {
+    .divider {
+        display: block;
+        margin-top: 5%;
+        margin-bottom: 5%;
+    }
+
+    * {
+        font-size: 20px;
+    }
+
+    h1 {
+        font-size: 35px;
+    }  
+}
+
+@media only screen and (max-width: 1658px) {
+    figure{
+        float: none;
+        margin: auto;
+    }
+}
+
+@media only screen and (max-width: 1024px) {
+    figure {
+        float:none;
+        margin: auto;
+    }    
+}

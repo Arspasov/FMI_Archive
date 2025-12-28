@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./css/table-styles.css" />
+        <title>Document</title>
+        <script defer src="./scripts/sendRequestUtility.js"></script>
+        <script defer src="./scripts/userSpecification.js"></script>
+        <script defer src="./js/createTable.js"></script>  <!--Moved this script here - Velin-->
+        <script defer src="./scripts/saveTable.js"></script>
+        <script defer src="./scripts/lock.js"></script>
+        <script src="./js/exportAsCSV.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.1.2/socket.io.js"></script>
+        <script src="./js/webSocketFunctions.js"></script>
+    </head>
+    <body>
+        <button onclick="exportTableToCSV('table.csv')">Export HTML Table To CSV File</button>
+        <input type="file" id="fileUpload" />
+        <input type="button" id="upload" value="Upload" onclick="importCSV()" />
+        <div id="dvCSV"></div>
+        <header> <!--Added this header with elements inside - Velin-->
+            <aside id="table-info">
+                <a href="register.html"><button id="register-btn">Register</button></a>
+                <a href="login.html"><button id="login-btn">Log In</button></a>
+                <button id="save">save</button>
+            </aside>
+        </header>
+        <div class="context-menu context-menu-hidden" id="context-menu">
+            <span id="lock-cell">Lock</span>
+            <span id="custom-css">Custom CSS</span>
+        </div> 
+        <script src="./js/customCss.js"></script>
+        <script src="./js/fixRowsAndColumns.js"></script>
+        <script src="./js/index.js"></script>
+    </body>
+</html>

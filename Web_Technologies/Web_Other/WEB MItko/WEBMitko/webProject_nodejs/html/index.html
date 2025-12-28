@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./css/table-styles.css" />
+        <title>Document</title>
+        <script defer src="./js/sendRequestUtility.js"></script>
+        <script defer src="./js/userSpecification.js"></script>
+        <script defer src="./js/createTable.js"></script>  <!--Moved this script here - Velin-->
+        <script defer src="./js/saveTable.js"></script>
+        <script defer src="./js/lock.js"></script>
+        <script src="./js/exportAsCSV.js"></script>
+        <!-- <script defer src="./js/getSavedTable.js"></script> -->
+        <script defer src="./js/newDocument.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.1.2/socket.io.js"></script>
+        <script src="./js/webSocketFunctions.js"></script>
+    </head>
+    <body>
+        <button onclick="exportTableToCSV('table.csv')">Export HTML Table To CSV File</button>
+        <input type="file" id="fileUpload" />
+        <input type="button" id="upload" value="Upload" onclick="importCSV()" />
+        <div id="dvCSV"></div>
+        <header> <!--Added this header with elements inside - Velin-->
+            <aside id="table-info">
+                <a href="register.html"><button id="register-btn">Register</button></a>
+                <a href="login.html"><button id="login-btn">Log In</button></a>
+                <button id="save">save</button>
+                <button id="new-document">New Document</button>
+            </aside>
+        </header>
+        <div class="context-menu context-menu-hidden" id="context-menu">
+            <span id="lock-cell">Lock</span>
+            <span id="custom-css">Custom CSS</span>
+        </div> 
+        <script src="./js/customCss.js"></script>
+        <script src="./js/fixRowsAndColumns.js"></script>
+        <script src="./js/index.js"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    </body>
+</html>

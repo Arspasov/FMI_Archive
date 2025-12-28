@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CSS Homework</title>
+        <meta charset="UTF-8"/>
+        <link rel="stylesheet" href="styles.css"/>
+        <script src="form_validation.js"></script>
+    </head>
+    <body>
+        <section>
+			<div class="register-form">
+				<fieldset class="register-form-fieldset">
+					<form class="register-form-content" name="form-for-register" onsubmit="return validateForm()" method="post">
+						<input type="text" id="username" name="username" class="input-field first-field" placeholder="Потребителско име"/>
+						<input type="password" id="password" name="password" class="input-field" placeholder="Парола"/>
+                        <input type="text" id="phone" name="phone" class="input-field" placeholder="Телефон"/>
+                        <input type="text" id="email" name="email" class="input-field" placeholder="Имейл адрес"/>
+                        <select name="owner" class="select-field">
+                            <option value="1">Собственик</option>
+                            <option value="2">Наемател</option>
+                        </select>
+                        <input type="text" id="apartment-number" name="apartment-number" class="input-field" placeholder="Номер на апартамента"/>
+						<input type="submit" value="Регистрирай ме!" class="submit"/>
+					</form>
+				</fieldset>
+			</div>
+		</section>
+    </body>
+</html>

@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Ivan Luchev 62135, luchevz@gmail.com">
+  <link rel="stylesheet" href="css/style.css">
+  <title>WebSocket</title>
+</head>
+<body>
+  <nav id="outline-content">
+    <div id="outline">
+      <ul>
+        <li>
+          <a href="#websocket">WebSocket</a>
+        </li>
+        <li>
+          <a href="#кратко-описание">Кратко описание</a>
+        </li>
+        <li>
+          <a href="#ръкостискане-при-протокола">Ръкостискане при протокола</a>
+          <ul>
+            <li>
+              <a href="#заявка-от-клиента">Заявка от клиентa:</a>
+              <ul></ul>
+            </li>
+            <li>
+              <a href="#отговор-от-сървъра">Отговор от сървъра:</a>
+              <ul></ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="#поддръжка-от-браузъри">Поддръжка от браузъри</a>
+          <ul></ul>
+        </li>
+        <li>
+          <a href="#поддръжка-от-уеб-сървъри">Поддръжка от уеб сървъри</a>
+          <ul>
+            <li>
+              <a href="#nginx">Nginx</a>
+              <ul></ul>
+            </li>
+            <li>
+              <a href="#apache">Apache</a>
+              <ul></ul>
+            </li>
+            <li>
+              <a href="#windows-server">Windows Server</a>
+              <ul></ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="#websocket-сървърибиблиотеки">WebSocket сървъри/библиотеки</a>
+          <ul>
+            <li>
+              <a href="#humblenet">HumbleNet</a>
+              <ul></ul>
+            </li>
+            <li>
+              <a href="#autobahn">Autobahn</a>
+              <ul></ul>
+            </li>
+            <li>
+              <a href="#socketio">Socket.io</a>
+              <ul></ul>
+            </li>
+            <li>
+              <a href="#ratchet">Ratchet</a>
+              <ul></ul>
+            </li>
+            <li>
+              <a href="#php-websockets">PHP-Websockets</a>
+              <ul></ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="#сигурност">Сигурност</a>
+          <ul></ul>
+        </li>
+        <li>
+          <a href="#архитектура-за-известия">Архитектура за известия</a>
+          <ul></ul>
+        </li>
+        <li>
+          <a href="#примери">Примери</a>
+          <ul>
+            <li>
+              <a href="#пример-сървър-като-калкулатор">Пример: Сървър като калкулатор</a>
+              <ul>
+                <li>
+                  <a href="#сървър">Сървър:</a>
+                  <ul>
+                    <li>
+                      <a href="#serverphp">server.php</a>
+                      <ul></ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#клиента">Клиента:</a>
+                  <ul>
+                    <li>
+                      <a href="#indexhtml">index.html</a>
+                      <ul></ul>
+                    </li>
+                    <li>
+                      <a href="#websocketconnectionjs">websocketconnection.js</a>
+                      <ul></ul>
+                    </li>
+                    <li>
+                      <a href="#websockethandlingjs">websockethandling.js</a>
+                      <ul></ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="#пример-чат">Пример: Чат</a>
+              <ul>
+                <li>
+                  <a href="#serverphp-2">server.php</a>
+                  <ul></ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="#използвани-ресурси">Използвани ресурси</a>
+          <ul></ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <main id="container">
+    <div id="content">
+      <h1>
+        <a id="websocket"></a>
+        WebSocket
+      </h1>
+      <img id="logo" src="img/Html5_connectivity.svg.png" alt="" />
+      <section>
+      <p>
+        WebSocket е компютърен протокол за комуникация, който предоставя пълен дуплекс комуникация върху TCP
+        връзка. Протоколът предоставя комуникация в реално време като предоставя начин на сървъра да праща
+        съобщения към клиента без клиента да изпраща заявки първо.
+      </p>
+      </section>
+      <hr />
+    <section>
+      <h2>
+        <a id="кратко-описание"></a>
+        Кратко описание
+        <sup><a href="#dfref-footnote-1" id="ref-footnote-1">[1]</a></sup>
+      </h2>
+      <p>
+        Протоколът е стандартизиран през 2011 година, но идеята се заражда още през 2008. WebSocket се
+        различава от HTTP. И двата протокола са на ниво 7 в OSI модела. Въпреки че са различни протоколи
+        WebSocket е разработен да работи върху HTTP на портове 80 и 443. Това се случва с помощтта на HTTP
+        Upgrade header, който позволява на HTTP връзката да смени протокола, който използва на WebSocket.
+      </p>
+      <p>
+        WebSocket позволява комуникация между уеб клиент и сървър, която натоварва по-малко мрежата от други
+        полу-дуплексни връзки. Протоколът предоставя комуникация в реално време като предоставя начин на сървъра
+        да праща съобщения към клиента без клиента да изпраща заявки първо. Връзката не се затваря след като е
+        осъществена и се извършва през 80 и 443 порт, което позволява да се използва при сървъри, които са
+        забранили всички портове освен стандартните използвани за уеб комуникация.
+      </p>
+      <p>
+        За разлика от HTTP, WebSocket предоставя пълен дуплекс за комуникация. WebSocket позволява потоци от
+        съобщения върху TCP. Само TCP поддържа поток от байтове, без да има концепция за смислено свързано
+        съобщение. Преди появата на WebSocket за комуникация с пълен дуплекс на порт 80 е била възможна чрез
+        <a href="https://en.wikipedia.org/wiki/Comet_(programming)">Comet</a> канали,
+        които използват HTTP за да изградят постоянна връзка, но имплементацията е прекалено сложна, и заради
+        TCP ръкостискането и хедърите на HTTP - това е неефективен начин на комуникация особено за къси
+        съобщения.
+      </p>
+      <p>
+        WebSocket протокола специфицира 2 URI идентификатора, а именно
+        <strong>ws</strong> (WebSocket) и <strong>wss</strong>
+        (WebSocket Secure). <strong>ws</strong> се използва за некриптиран WebSocket,
+        а <strong>wss</strong> за криптиран WebSocket. От стандартните URI компоненти
+        единствено фрагмента не е поддържан (т.е <code>#</code>), а всички останали URI компоненти
+        следват стандартния URI синтаксис.
+        <sup><a href="#dfref-footnote-2" id="ref-footnote-2">[2]</a></sup>
+      </p>
+      <pre class="fences end-block ty-contain-cm modeLoaded"
+        spellcheck="false"><div class="CodeMirror cm-s-inner CodeMirror-wrap"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre>xxxxxxxxxx</pre>
+    </div>
+    <div class="CodeMirror-measure"></div>
+    <div style="position: relative; z-index: 1;"></div>
+    <div class="CodeMirror-code" role="presentation">
+      <div class="CodeMirror-activeline" style="position: relative;">
+        <div class="CodeMirror-activeline-background CodeMirror-linebackground"></div>
+        <div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div>
+        <pre class=" CodeMirror-line "
+          role="presentation"><span role="presentation" style="padding-right: 0.1px;">ws-URI = "ws:" "//" host [ ":" port ] path [ "?" query ]</span></pre>
+      </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 26px;"></div>
+    <div class="CodeMirror-gutters" style="display: none; height: 26px;"></div>
+    </div>
+    </div>
+    </pre>
+    <pre spellcheck="false" class="fences end-block ty-contain-cm modeLoaded"><div class="CodeMirror cm-s-inner CodeMirror-wrap"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre>xxxxxxxxxx</pre>
+    </div>
+    <div class="CodeMirror-measure"></div>
+    <div style="position: relative; z-index: 1;"></div>
+    <div class="CodeMirror-code" role="presentation">
+      <div class="CodeMirror-activeline" style="position: relative;">
+        <div class="CodeMirror-activeline-background CodeMirror-linebackground"></div>
+        <div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div>
+        <pre class=" CodeMirror-line "
+          role="presentation"><span role="presentation" style="padding-right: 0.1px;">wss-URI = "wss:" "//" host [ ":" port ] path [ "?" query ]</span></pre>
+      </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 26px;"></div>
+    <div class="CodeMirror-gutters" style="display: none; height: 26px;"></div>
+    </div>
+    </div>
+    </pre>
+    </section>
+    <hr />
+    <section>
+    <h2>
+      <a id="ръкостискане-при-протокола"></a>
+      Ръкостискане при протокола
+      <sup><a href="#dfref-footnote-2-1" id="ref-footnote-2-1">[2]</a></sup>
+    </h2>
+    <p>
+      <img alt="" src="img/RatchetFlow.png" />
+    </p>
+    <p>
+      За осъществяване на WebSocket връзка е необходимо клиентът да изпрати заявка за WebSocket ръкостискане. На
+      заявката сървъра отговаря със специфичен отговор за WebSocket ръкостискането. По долу е представен пример на
+      такова ръкостискане.
+    </p>
+    <p>
+      Както при HTTP заявка, всеки ред завършва с <code>\r\n</code> и накрая трябва да има празен
+      ред.
+    </p>
+    <h3>
+      <a id="заявка-от-клиента"></a>
+      Заявка от клиентa:
+    </h3>
+    <pre spellcheck="false" class="fences end-block ty-contain-cm modeLoaded">
+      <div class="CodeMirror cm-s-inner CodeMirror-wrap"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">GET /chat HTTP/1.1</span></pre>
+    </div>
+    <div class="" style="position: relative;">
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;">Host: server.example.com</span></pre>
+    </div>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;">Upgrade: websocket</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;">Connection: Upgrade</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;">Sec-WebSocket-Key: x3JJHMbDL1EzLkh9GBhXDw==</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;">Sec-WebSocket-Protocol: chat, superchat</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;">Sec-WebSocket-Version: 13</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;">Origin: http://example.com</span></pre>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 208px;"></div>
+    <div class="CodeMirror-gutters" style="display: none; height: 208px;"></div>
+    </div>
+    </div>
+    </pre>
+    <h3>
+      <a id="отговор-от-сървъра"></a>
+      Отговор от сървъра:
+    </h3>
+    <pre spellcheck="false" class="fences end-block ty-contain-cm modeLoaded"><div class="CodeMirror cm-s-inner CodeMirror-wrap"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre>xxxxxxxxxx</pre>
+    </div>
+    <div class="CodeMirror-measure"></div>
+    <div style="position: relative; z-index: 1;"></div>
+    <div class="CodeMirror-code" role="presentation">
+      <div class="CodeMirror-activeline" style="position: relative;">
+        <div class="CodeMirror-activeline-background CodeMirror-linebackground"></div>
+        <div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div>
+        <pre class=" CodeMirror-line "
+          role="presentation"><span role="presentation" style="padding-right: 0.1px;">HTTP/1.1 101 Switching Protocols</span></pre>
+      </div>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;">Upgrade: websocket</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;">Connection: Upgrade</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;">Sec-WebSocket-Accept: HSmrc0sMlYUkAGmm5OPpG2HaGWk=</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;">Sec-WebSocket-Protocol: chat</span></pre>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 130px;"></div>
+    <div class="CodeMirror-gutters" style="display: none; height: 130px;"></div>
+    </div>
+    </div>
+    </pre>
+    <p>
+      Ръкостискането започва с HTTP заявка/отговор, за да може сървърът да обработва HTTP и WebSocket връзки на
+      един и същ порт. След това връзката се променя на WebSocket такава (бинарна в двете посоки), която не следва
+      HTTP протокола.
+    </p>
+    <p>
+      Освен Upgrade хедъра клиента изпраща и Sec-WebSocket-Key хедър, койъо съдържа base64-кодирани случайни
+      байтове като ключ и сървъра отговаря с хеш на ключа в Sec-WebSocket-Accept хедър. Това се прави с цел да
+      предотврати кеширащо прокси от преизпращане на предишни WebSocket комуникации и не предоставя никаква
+      аутентикация или сигурност. Хеширащата функция залепя
+      <code>258EAFA5-E914-47DA-95CA-C5AB0DC85B11</code> (GUID) отзад към стойността на Sec-WebSocket-Key
+      хедъра, прилага SHA-1 хеширане и кодира резултата в base64.
+    </p>
+    <p>
+      След като връзката е осъществена клиентът и сървърът могат да изпращат информация помежду си чрез пълен
+      дуплекс канал. Съобщенията се състоят от малък хедър и данни. WebSocket съобщенията могат да бъдат разделени
+      на няколко дата фрейма, но остават логически свързани като едно съобщение. По този начин може да се изпращат
+      данни, чиито размер не е известен по начало - данни се изпращат докато не се вдигне FIN бита. Друго
+      приложение на тази характеристика на протокола е, че по този начин може да се мултиплексира връзката, за да
+      не се монополизира сокета за едно голямо количество данни.
+    </p>
+    </section>
+    <hr />
+    <section>
+    <h2>
+      <a id="поддръжка-от-браузъри"></a>
+      Поддръжка от браузъри
+      <sup><a href="#dfref-footnote-3" id="ref-footnote-3">[3]</a></sup>
+    </h2>
+    <table>
+      <tr>
+        <th>&nbsp;</th>
+        <th style="text-align:center;">Internet Explorer</th>
+        <th style="text-align:center;">Firefox (PC)</th>
+        <th style="text-align:center;">Firefox (Android)</th>
+        <th style="text-align:center;">Chrome (PC, Mobile)</th>
+        <th style="text-align:center;">Safari (Mac, iOS)</th>
+        <th style="text-align:center;">Opera (PC, Mobile)</th>
+        <th style="text-align:center;">Android Browser</th>
+      </tr>
+      <tr>
+        <td><strong>След версия</strong></td>
+        <td style="text-align:center;">10</td>
+        <td style="text-align:center;">11</td>
+        <td style="text-align:center;">11</td>
+        <td style="text-align:center;">16</td>
+        <td style="text-align:center;">6</td>
+        <td style="text-align:center;">12.10</td>
+        <td style="text-align:center;">4.4</td>
+      </tr>
+    </table>
+    </section>
+    <hr />
+    <section>
+    <h2>
+      <a id="поддръжка-от-уеб-сървъри"></a>
+      Поддръжка от уеб сървъри
+      <sup><a href="#dfref-footnote-1-1" id="ref-footnote-1-1">[1]</a></sup>
+    </h2>
+    <h3>
+      <a id="nginx"></a>
+      Nginx
+    </h3>
+    <p>
+      Поддържа WebSocket от версия версия 1.3.13 от 2013 година. С тази версия поддържа и reverse proxy и load
+      balancer на приложения, които използват WebSocket.
+    </p>
+    <h3>
+      <a id="apache"></a>
+      Apache
+    </h3>
+    <p>
+      Уеб сървъра поддържа WebSocket proxy функционалност чрез
+      <strong>mod_proxy_wstunnel</strong>, който е наличен след версия 2.4.5 на Apache.
+      Модулът позволява на Apache да направи тунел за комуникация за WebSocket връзки към сървър, който да ги
+      обработва.
+    </p>
+    <h3>
+      <a id="windows-server"></a>
+      Windows Server
+    </h3>
+    <p>
+      Поддържа WebSocket от версия 8, реализирана през 2012 година.
+    </p>
+    </section>
+    <hr />
+    <section>
+    <h2>
+      <a id="websocket-сървърибиблиотеки"></a>
+      WebSocket сървъри/библиотеки
+      <sup><a href="#dfref-footnote-4" id="ref-footnote-4">[4]</a></sup>
+    </h2>
+    <h3>
+      <a id="humblenet"></a>
+      HumbleNet
+      <em><a href="https://humblenet.github.io/" target="_blank">https://humblenet.github.io/</a></em>
+    </h3>
+    <p>
+      Имплементация на WebSocket и WebAssembly написана на C. Работи на всички платформи и операционни
+      системи.
+    </p>
+    <h3>
+      <a id="autobahn"></a>
+      Autobahn
+      <em><a href="https://crossbar.io/autobahn/" target="_blank">https://crossbar.io/autobahn/</a></em>
+    </h3>
+    <p>
+      Предоставя WebSocket имплементация написана на Python.
+    </p>
+    <h3>
+      <a id="socketio"></a>
+      Socket.io
+      <em><a href="https://socket.io/" target="_blank">https://socket.io/</a></em>
+    </h3>
+    <p>
+      Предоставя WebSocket функционалности за NodeJS, но внася малко модификации в начина на комуникация и не е
+      чист WebSocket.
+    </p>
+    <h3>
+      <a id="ratchet"></a>
+      Ratchet
+      <em><a href="http://socketo.me/" target="_blank">http://socketo.me/</a></em>
+    </h3>
+    <p>
+      WebSocket решението за PHP.
+    </p>
+    <h3>
+      <a id="php-websockets"></a>
+      PHP-Websockets
+      <em><a href="https://github.com/ghedipunk/PHP-WebSockets"
+          target="_blank">https://github.com/ghedipunk/PHP-WebSockets</a></em>
+    </h3>
+    <p>
+      Още една реализация на WebSocket сървър на PHP.
+    </p>
+    </section>
+    <hr />
+    <section>
+    <h2>
+      <a id="сигурност"></a>Сигурност
+    </h2>
+    <p>
+      За разлика от нормалните HTTP заявки, WebSocket заявките нямат рестрикция да са изпращани от едно и също
+      място. За това е необходимо WebSocket сървърите да валидират произхода на хедъра, за да избегнат cross-site
+      WebSocket Hijacking атаки, които биха били възможни, когат овръзката се аутентикира чрез бисквитки или HTTP.
+      Най-добре е да се използват токени за валидиране на връзката или други подобни механизми при WebSocket,
+      когато се изпращат важни данни, които не трябва да бъдат компроментирани.
+      <sup><a href="#dfref-footnote-5" id="ref-footnote-5">[5]</a></sup>
+    </p>
+    <p>
+      WebSocket поддържа комуникация върху SSL/TLS, което означава, че комуникацията е криптирана и предпазва
+      атаки от типа man-in-the-middle. Тъй като има компании, които предоставят безплатни SSL сертификати като
+      <a href="https://letsencrypt.org/">Let’s Encrypt</a> силно е препоръчително да се
+      използва WebSocket over SSL/TLS, за да се предотвратят повечето видове атаки.
+      <sup><a href="#dfref-footnote-5-1" id="ref-footnote-5-1">[5]</a></sup>
+    </p>
+    <p>
+      За предпазване от други видове атаки е препоръчително да не се правят тунели използвайки WebSocket.
+      Възможно е да се направи тунел на връзка с база данни, но по този начин цялата връзка е оязвима на атаки от
+      браузъра. За справяне с този проблем е най-добре да се имплементират по-сигурни протоколи върху WebSocket, а
+      да не се използва само WebSocket.
+      <sup><a href="#dfref-footnote-5-2" id="ref-footnote-5-2">[5]</a></sup>
+    </p>
+    <p>
+      Критично условие за сигурност е валидацията на данните от потребителя или сървъра. Тъй като изпращането на
+      информация през WebSocket е изключително лесно е силно препоръчително данните, които се изпращат да бъдат
+      проверявани преди обработка.
+      <sup><a href="#dfref-footnote-5-3" id="ref-footnote-5-3">[5]</a></sup>
+    </p>
+    <p>
+      За още по-добра сигурност трябва да се имплементира система за аутентикация. Чрез система за логин или
+      издаване на токени може да се подсигури, че комуникацията се случва точно с клиента, който
+      трябва.
+      <sup><a href="#dfref-footnote-6" id="ref-footnote-6">[6]</a></sup>
+    </p>
+    <p>
+      Последната стъпка за подсигуряване на оптимална работа на WebSocket приложения не е директно свързана с
+      използването на протокола, а е за конфигурацията на сървъра. За предотвратяване от DoS и Brute-Force атаки е
+      необходимо да се настрои Firewall.
+      <sup><a href="#dfref-footnote-6-1" id="ref-footnote-6-1">[6]</a></sup>
+    </p>
+    </section>
+    <hr />
+    <section>
+    <h2>
+      <a id="архитектура-за-известия"></a>Архитектура за известия
+      <sup><a href="#dfref-footnote-7" id="ref-footnote-7">[7]</a></sup>
+    </h2>
+    <p>
+      Едно от най-важните приложения на WebSocket е реализиране на система за известия. Разликата на такава
+      система от обикновената комуникация по HTTP е че при HTTP комуникация клиента трябва да изпрати заявка и да
+      чака (да замрази работата си) докато сървъра не приключи работа и не върне отговор, че заявката е изпълнена.
+      Използването на WebSocket може да предотврати чакането от страна на клиента, като клинета изпраща заявка към
+      сървъра и затваря връзката без да чака отговор. По-късно WebSocket сървъра изпраща информацията за
+      приключилата работа на сървъра към клиента, като този път комуникацията се случва асинхронно и не е
+      необходико клиента да стои и чака сървъра.
+    </p>
+    <ol>
+      <li>На стъпка едно, нов клиент прави заявка да се свърже със сървъра, за да рендерира например HTML
+        страница. Същевременно отваря WebSocket връзка, която не се затваря до края на работа на
+        приложението.</li>
+    </ol>
+    <p>
+      <img alt="" src="img/push-1.png" referrerpolicy="no-referrer">
+    </p>
+    <ol start="2">
+      <li>След инициализацията в предишната стъпка, клиентът изпраща заявка към сървъра (например през AJAX),
+        като не е необходимо да изчаква сървъра да свърши работа а може да затвори връзката веднага. За разлика
+        от HTTP - връзката по WebSocket остава активна, но тя не товари трафика и не изисква изчакване от страна
+        на клиента. </li>
+    </ol>
+    <p>
+      <img alt="" src="img/push-2.png" referrerpolicy="no-referrer">
+    </p>
+    <ol start="3">
+      <li>След като сървъра свърши работа изпраща съобщение към WebSocket сървъра да изпрати съобщение към
+        клиента, че заявката направена по-рано е обработена успешно.</li>
+    </ol>
+    <p>
+      <img alt="" src="img/push-3.png" referrerpolicy="no-referrer">
+    </p>
+    <ol start="4">
+      <li>Описаният процес в точки 1-3 се повтаря за всики други клиенти, които се свържат към сървъра.
+      </li>
+    </ol>
+    <p>
+      <img alt="" src="img/push-4.png" referrerpolicy="no-referrer">
+    </p>
+    </section>
+    <hr />
+    <section>
+    <h2>
+      <a id="примери"></a>Примери
+    </h2>
+    <p>
+      За да разберем по-добре как работи WebSocket ще разгледаме няколко примера, които използват PHP WebSocket
+      имплементация на сървър <a href="https://github.com/ghedipunk/PHP-WebSockets">PHP-Websockets</a>.
+    </p>
+    <p>
+      За да работим със сокети е необходимо да ги разрешим във конфигурацията на php.
+    </p>
+    <p>
+      Във php.ini файла трябва да откоментираме реда
+    </p>
+    <pre spellcheck="false" class="fences end-block ty-contain-cm modeLoaded"><div class="CodeMirror cm-s-inner CodeMirror-wrap"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre>xxxxxxxxxx</pre>
+    </div>
+    <div class="CodeMirror-measure"></div>
+    <div style="position: relative; z-index: 1;"></div>
+    <div class="CodeMirror-code" role="presentation">
+      <div class="CodeMirror-activeline" style="position: relative;">
+        <div class="CodeMirror-activeline-background CodeMirror-linebackground"></div>
+        <div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div>
+        <pre class=" CodeMirror-line "
+          role="presentation"><span role="presentation" style="padding-right: 0.1px;">;extension=sockets</span></pre>
+      </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 26px;"></div>
+    <div class="CodeMirror-gutters" style="display: none; height: 26px;"></div>
+    </div>
+    </div>
+    </pre>
+    <p>
+      тоест да премахнем ; по този начин
+    </p>
+    <pre spellcheck="false" class="fences end-block ty-contain-cm modeLoaded"><div class="CodeMirror cm-s-inner CodeMirror-wrap"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre>xxxxxxxxxx</pre>
+    </div>
+    <div class="CodeMirror-measure"></div>
+    <div style="position: relative; z-index: 1;"></div>
+    <div class="CodeMirror-code" role="presentation">
+      <div class="CodeMirror-activeline" style="position: relative;">
+        <div class="CodeMirror-activeline-background CodeMirror-linebackground"></div>
+        <div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div>
+        <pre class=" CodeMirror-line "
+          role="presentation"><span role="presentation" style="padding-right: 0.1px;">extension=sockets</span></pre>
+      </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 26px;"></div>
+    <div class="CodeMirror-gutters" style="display: none; height: 26px;"></div>
+    </div>
+    </div>
+    </pre>
+    </section>
+    <hr />
+    <section>
+    <h3>
+      <a id="пример-сървър-като-калкулатор"></a>Пример: Сървър като калкулатор
+      <sup><a href="#dfref-footnote-8" id="ref-footnote-8">[8]</a></sup>
+    </h3>
+    <p>
+      Ще реализираме приложение, което има HTML &amp; JS страница от която потребителя пише математически изрази,
+      които иска да бъдат пресметнати, те се изпращат до сървъра и той ги изчислява, след което връща отговор с
+      резултата.
+    </p>
+    <p>
+      Нека разгледаме различните файлове на клиента и сървъра.
+    </p>
+    <h4>
+      <a id="сървър"></a>Сървър:
+    </h4>
+    <p>
+      На сървъра се нуждаем от 2 файла
+    </p>
+    <ul>
+      <li>class.PHPWebSocket.php, който е имплементацията на WebSocket сървъра и</li>
+      <li>server.php - кода, който ще използва WebSocket сървъра, за да реализира функционалността на
+        калкулатор</li>
+    </ul>
+    <hr />
+    <p>
+      Логиката на програмата ще се случва във функцията <code>wsOneMessage()</code>, която приема
+      уникален номер на клиента, съобщенеи и други, неважни за нас аргументи.
+    </p>
+    <p>
+      Функцията проверява дали съобщението е &quot;quit&quot; и ако да - прекратява връзката.
+    </p>
+    <p>
+      В противен случай се прави проверка използвайки регулярни изрази дали е подаден математически израз.
+      Например <code>2 + 3*5</code>.
+    </p>
+    <p>
+      Ако изразът е валиден се изчислява използвайки <code>eval()</code> и се изпраща отговор на
+      клиента като WebSocket съобщение.
+    </p>
+    <p>
+      Кодът под функцията служи за инициализация на WebSocket сървър на порт 9300 на локалният хост, като оказва
+      че функцията <code>wsOnMessage()</code> трябва да се извика при всяко ново получено
+      съобщение.
+    </p>
+    <h5>
+      <a id="serverphp"></a>server.php
+    </h5>
+    <pre spellcheck="false" class="fences end-block ty-contain-cm modeLoaded"
+      style="break-inside: unset;"><div class="CodeMirror cm-s-inner CodeMirror-wrap"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure">​x</div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-operator">&lt;?</span><span class="cm-variable">php</span></span></pre>
+    </div>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Предотвратява сървъра от прекъсване на връзката</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-builtin">set_time_limit</span>(<span class="cm-number">0</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Включване на WebSocket библиотеката</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">require</span> <span class="cm-string">"class.PHPWebSocket.php"</span>;</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Функция която да се извика при получаване на съобщение по WebSocket</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">function</span> <span class="cm-def">wsOnMessage</span>(<span class="cm-variable-2">$clientID</span>, <span class="cm-variable-2">$message</span>, <span class="cm-variable-2">$messageLength</span>, <span class="cm-variable-2">$binary</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">global</span> <span class="cm-variable-2">$Server</span>;</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-comment">// Ако потребителят прекъсва връзката</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">if</span> (<span class="cm-variable-2">$message</span> <span class="cm-operator">==</span> <span class="cm-string">"quit"</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsSend</span>(<span class="cm-variable-2">$clientID</span>, <span class="cm-string">"Connection closed."</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsClose</span>(<span class="cm-variable-2">$clientID</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">return</span>;</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span>}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">try</span> {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-builtin">preg_match</span>(<span class="cm-string">"/^[0-9\+\-\*\/\s]+$/"</span>, <span class="cm-variable-2">$message</span>, <span class="cm-variable-2">$matches</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-comment">// Проверка дали изразът е математически</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">if</span> (<span class="cm-variable-2">$matches</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-comment">// Изчисляване на израза</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$result</span> <span class="cm-operator">=</span> <span class="cm-keyword">eval</span>(<span class="cm-string">"return (</span><span class="cm-variable-2">$message</span><span class="cm-string">);"</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-comment">// Връщане на съобщение със изчислената стойност</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsSend</span>(<span class="cm-variable-2">$clientID</span>, <span class="cm-string">"[Server] </span><span class="cm-variable-2">$message</span> <span class="cm-string">= </span><span class="cm-variable-2">$result</span><span class="cm-string">"</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span>} <span class="cm-keyword">else</span> {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">throw</span> <span class="cm-keyword">new</span> <span class="cm-variable">Exception</span>();</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span>}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span>} <span class="cm-keyword">catch</span> (<span class="cm-variable">Exception</span> <span class="cm-variable-2">$ex</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-comment">// Ако изразът не е математически и не може да бъде изчислен</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsSend</span>(<span class="cm-variable-2">$clientID</span>, <span class="cm-string">"[Server] Cannot calculate this expression"</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span>}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;">}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Създаване на нов WebSocket сървър</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable-2">$Server</span> <span class="cm-operator">=</span> <span class="cm-keyword">new</span> <span class="cm-variable">PHPWebSocket</span>();</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Посочване на функцията, която да се извика при получаване на съобщение</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">bind</span>(<span class="cm-string">"message"</span>, <span class="cm-string">"wsOnMessage"</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Стартиране на сървъра на порт 9300 на локалният хост</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsStartServer</span>(<span class="cm-string">"127.0.0.1"</span>, <span class="cm-number">9300</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-operator">?&gt;</span></span></pre>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 1091px;"></div>
+    <div class="CodeMirror-gutters" style="display: none; height: 1091px;"></div>
+    </div>
+    </div>
+    </pre>
+    <hr />
+    <h4>
+      <a id="клиента"></a>Клиента:
+    </h4>
+    <p>
+      От страна на клиента имаме 3 файла
+    </p>
+    <ul>
+      <li>index.html - HTML който да ни помага да виждаме някакъв интерфейс, за да следим по-лесно случващото
+        се</li>
+      <li>websocketconnection.js - JS който имплементират клиента на WebSocket връзка и</li>
+      <li>websockethandling.js - JS който използва WebSocket клиента, за да изпраща съобщения и получава такива
+        от сървъра</li>
+    </ul>
+    <hr />
+    <p>
+      Фокусът в HTML файла е зареждането на двата скрипта, които съдържат WebSocket логиката на Javascript,
+      текстова кутия в която ще се извежда съобщенията обменяни между клиента и сървъра и input поле в което
+      потребителя може да пише съобщения и да ги изпраща към сървъра
+    </p>
+    <h5>
+      <a id="indexhtml"></a>index.html
+    </h5>
+    <pre spellcheck="false" class="fences end-block ty-contain-cm modeLoaded"><div class="CodeMirror cm-s-inner CodeMirror-wrap"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre>xxxxxxxxxx</pre>
+    </div>
+    <div class="CodeMirror-measure"></div>
+    <div style="position: relative; z-index: 1;"></div>
+    <div class="CodeMirror-code" role="presentation">
+      <div class="CodeMirror-activeline" style="position: relative;">
+        <div class="CodeMirror-activeline-background CodeMirror-linebackground"></div>
+        <div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div>
+        <pre class=" CodeMirror-line "
+          role="presentation"><span role="presentation" class="cm-tab-wrap-hack" style="padding-right: 0.1px;"><span class="cm-tag cm-bracket">&lt;</span><span class="cm-tag">head</span><span class="cm-tag cm-bracket">&gt;</span><span class="cm-tab" role="presentation" cm-text="	">  </span></span></pre>
+      </div>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tag cm-bracket">&lt;</span><span class="cm-tag">script</span> <span class="cm-attribute">defer</span> <span class="cm-attribute">src</span>=<span class="cm-string">"websocketconnection.js"</span><span class="cm-tag cm-bracket">&gt;&lt;/</span><span class="cm-tag">script</span><span class="cm-tag cm-bracket">&gt;</span></span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tag cm-bracket">&lt;</span><span class="cm-tag">script</span> <span class="cm-attribute">defer</span> <span class="cm-attribute">src</span>=<span class="cm-string">"websockethandling.js"</span><span class="cm-tag cm-bracket">&gt;&lt;/</span><span class="cm-tag">script</span><span class="cm-tag cm-bracket">&gt;</span></span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tag cm-bracket">&lt;/</span><span class="cm-tag">head</span><span class="cm-tag cm-bracket">&gt;</span></span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tag cm-bracket">&lt;</span><span class="cm-tag">body</span><span class="cm-tag cm-bracket">&gt;</span></span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tag cm-bracket">&lt;</span><span class="cm-tag">textarea</span> <span class="cm-attribute">id</span>=<span class="cm-string">"log"</span> <span class="cm-attribute">name</span>=<span class="cm-string">"log"</span> <span class="cm-attribute">readonly</span>=<span class="cm-string">"readonly"</span><span class="cm-tag cm-bracket">&gt;&lt;/</span><span class="cm-tag">textarea</span><span class="cm-tag cm-bracket">&gt;&lt;</span><span class="cm-tag">br</span><span class="cm-tag cm-bracket">/&gt;</span></span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tag cm-bracket">&lt;</span><span class="cm-tag">input</span> <span class="cm-attribute">type</span>=<span class="cm-string">"text"</span> <span class="cm-attribute">id</span>=<span class="cm-string">"message"</span> <span class="cm-attribute">name</span>=<span class="cm-string">"message"</span> <span class="cm-tag cm-bracket">/&gt;</span></span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tag cm-bracket">&lt;/</span><span class="cm-tag">body</span><span class="cm-tag cm-bracket">&gt;</span></span></pre>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 223px;"></div>
+    <div class="CodeMirror-gutters" style="display: none; height: 223px;"></div>
+    </div>
+    </div>
+    </pre>
+    <hr />
+    <p>
+      В следният JS файл имаме клас, който осъществява връзка с WebSocket клиент на подаден URI.
+    </p>
+    <p>
+      Полета:
+    </p>
+    <ul>
+      <li>url - URI на WebSocket сървъра</li>
+      <li>callbacks - масив от функции, които трябва да се извикат при настъпването на даден евент от WebSocket
+        комуникацията</li>
+      <li>conn - WebSocket обект, който предоставя абстракция над WebSocket връзката и предоставя методи за
+        комуникация</li>
+    </ul>
+    <p>
+      Методи:
+    </p>
+    <ul>
+      <li><code>bind()</code> позволява да добавяме функции, които да обработват специфични евенти. Например
+        може да подаден функция, която се изпълнява, когато се затвори връзката.</li>
+      <li><code>send()</code> изпраща съобщение към сървъра.</li>
+      <li><code>connect()</code> създава връзка със сървъра като създава нов обект WebSocket със подаденият от
+        потребителя в конструктора URI и инициализиране на евнтите получаване на съобщение, затваряне на
+        връзката и отваряне на нова връзка успешно.</li>
+      <li><code>disconnect()</code> - затваря WebSocket връзката от страна на клиента.</li>
+      <li><code>dispatch()</code> - Извиква дефинираните функции при настъпване на даден WebSocket евент.
+      </li>
+    </ul>
+    <h5>
+      <a id="websocketconnectionjs"></a>websocketconnection.js
+    </h5>
+    <pre spellcheck="false" class="fences end-block ty-contain-cm modeLoaded"
+      style="break-inside: unset;"><div class="CodeMirror cm-s-inner CodeMirror-wrap"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre>xxxxxxxxxx</pre>
+    </div>
+    <div class="CodeMirror-measure"></div>
+    <div style="position: relative; z-index: 1;"></div>
+    <div class="CodeMirror-code" role="presentation">
+      <div class="CodeMirror-activeline" style="position: relative;">
+        <div class="CodeMirror-activeline-background CodeMirror-linebackground"></div>
+        <div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div>
+        <pre class=" CodeMirror-line "
+          role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">class</span> <span class="cm-def">WebSocketConnection</span> {</span></pre>
+      </div>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-property">constructor</span>(<span class="cm-def">url</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">url</span> <span class="cm-operator">=</span> <span class="cm-variable-2">url</span>;</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">callbacks</span> <span class="cm-operator">=</span> {};</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">conn</span>;</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span>}</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-property">bind</span>(<span class="cm-def">event_name</span>, <span class="cm-def">callback</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">callbacks</span>[<span class="cm-variable-2">event_name</span>] <span class="cm-operator">=</span> <span class="cm-keyword">this</span>.<span class="cm-property">callbacks</span>[<span class="cm-variable-2">event_name</span>] <span class="cm-operator">||</span> [];</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">callbacks</span>[<span class="cm-variable-2">event_name</span>].<span class="cm-property">push</span>( <span class="cm-variable-2">callback</span> );</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">return</span> <span class="cm-keyword">this</span>;</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span>};</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-comment">// Изпраща съобщение по WebSocket протокола</span></span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-property">send</span>(<span class="cm-def">event_name</span>, <span class="cm-def">event_data</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">conn</span>.<span class="cm-property">send</span>(<span class="cm-variable-2">event_data</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">return</span> <span class="cm-keyword">this</span>;</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span>};</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-comment">// Създава WebSocket клиент</span></span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-property">connect</span>() {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">conn</span> <span class="cm-operator">=</span> <span class="cm-keyword">new</span> <span class="cm-variable">WebSocket</span>(<span class="cm-keyword">this</span>.<span class="cm-property">url</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">conn</span>.<span class="cm-property">onmessage</span> <span class="cm-operator">=</span> (<span class="cm-def">evt</span>) <span class="cm-operator">=&gt;</span> {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">dispatch</span>(<span class="cm-string">"message"</span>, <span class="cm-variable-2">evt</span>.<span class="cm-property">data</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span>};</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">conn</span>.<span class="cm-property">onclose</span> <span class="cm-operator">=</span> () <span class="cm-operator">=&gt;</span> {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">dispatch</span>( <span class="cm-string">"close"</span>, <span class="cm-atom">null</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span>};</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">conn</span>.<span class="cm-property">onopen</span> <span class="cm-operator">=</span> () <span class="cm-operator">=&gt;</span> {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">dispatch</span>(<span class="cm-string">"open"</span>, <span class="cm-atom">null</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span>};</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span>};</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-comment">// Прекратява WebSocket връзката</span></span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-property">disconnect</span>() {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">this</span>.<span class="cm-property">conn</span>.<span class="cm-property">close</span>();</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span>};</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-property">dispatch</span>(<span class="cm-def">event_name</span>, <span class="cm-def">message</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">var</span> <span class="cm-def">chain</span> <span class="cm-operator">=</span> <span class="cm-keyword">this</span>.<span class="cm-property">callbacks</span>[<span class="cm-variable-2">event_name</span>];</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">if</span> (<span class="cm-keyword">typeof</span> <span class="cm-variable-2">chain</span> <span class="cm-operator">!=</span> <span class="cm-string">"undefined"</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">for</span> (<span class="cm-keyword">var</span> <span class="cm-def">i</span> <span class="cm-operator">=</span> <span class="cm-number">0</span>; <span class="cm-variable-2">i</span> <span class="cm-operator">&lt;</span> <span class="cm-variable-2">chain</span>.<span class="cm-property">length</span>; <span class="cm-variable-2">i</span><span class="cm-operator">++</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">chain</span>[<span class="cm-variable-2">i</span>](<span class="cm-variable-2">message</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span>}</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span>}</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span>};</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;">}</span></pre>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 1203px;"></div>
+    <div class="CodeMirror-gutters" style="display: none; height: 1203px;"></div>
+    </div>
+    </div>
+    </pre>
+    <hr />
+    <p>
+      Следният файл използва WebSocket класа от горния файл, за да създаде връзка със сървъра на локалният хост
+      на порт 9300. След което създава event listener за полето в което пише потребителя така че при натискане на
+      Enter клавиша да изпраща съобщение към WebSocket сървъра. Накрая предоставя 3 функции, които да се изпълнят
+      съответно при отваряне на връзка, затваряне на връзка и получаване на съобщение. При получаване на ново
+      съобщение просто го добавя към текстовата кутия.
+    </p>
+    <h5>
+      <a id="websockethandlingjs"></a>
+      websockethandling.js
+    </h5>
+    <pre spellcheck="false" class="fences end-block ty-contain-cm modeLoaded"
+      style="break-inside: unset;"><div class="CodeMirror cm-s-inner CodeMirror-wrap"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre>xxxxxxxxxx</pre>
+    </div>
+    <div class="CodeMirror-measure"></div>
+    <div style="position: relative; z-index: 1;"></div>
+    <div class="CodeMirror-code" role="presentation">
+      <div class="CodeMirror-activeline" style="position: relative;">
+        <div class="CodeMirror-activeline-background CodeMirror-linebackground"></div>
+        <div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div>
+        <pre class=" CodeMirror-line "
+          role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">var</span> <span class="cm-def">Server</span>;</span></pre>
+      </div>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">function</span> <span class="cm-def">log</span> (<span class="cm-def">text</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">$log</span> <span class="cm-operator">=</span> <span class="cm-variable">document</span>.<span class="cm-property">getElementById</span>(<span class="cm-string">"log"</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">$log</span>.<span class="cm-property">append</span>((<span class="cm-variable">$log</span>.<span class="cm-property">value</span> <span class="cm-operator">?</span> <span class="cm-string">"\n"</span> : <span class="cm-string">""</span>) <span class="cm-operator">+</span> <span class="cm-variable-2">text</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;">}</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">function</span> <span class="cm-def">send</span> (<span class="cm-def">text</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">Server</span>.<span class="cm-property">send</span>(<span class="cm-string">"message"</span>, <span class="cm-variable-2">text</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;">}</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;">(<span class="cm-keyword">function</span> () {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">log</span>(<span class="cm-string">"Connecting..."</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">Server</span> <span class="cm-operator">=</span> <span class="cm-keyword">new</span> <span class="cm-variable">WebSocketConnection</span>(<span class="cm-string">"ws://127.0.0.1:9300"</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">document</span>.<span class="cm-property">getElementById</span>(<span class="cm-string">"message"</span>).<span class="cm-property">addEventListener</span>(<span class="cm-string">"keypress"</span>, <span class="cm-keyword">function</span>(<span class="cm-def">e</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-keyword">if</span> (<span class="cm-variable-2">e</span>.<span class="cm-property">keyCode</span> <span class="cm-operator">==</span> <span class="cm-number">13</span> <span class="cm-operator">&amp;&amp;</span> <span class="cm-keyword">this</span>.<span class="cm-property">value</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">log</span>(<span class="cm-string">"[You] "</span> <span class="cm-operator">+</span> <span class="cm-keyword">this</span>.<span class="cm-property">value</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">send</span>(<span class="cm-keyword">this</span>.<span class="cm-property">value</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable-2">e</span>.<span class="cm-property">currentTarget</span>.<span class="cm-property">value</span> <span class="cm-operator">=</span> <span class="cm-string">""</span>;</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp;  }</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp;  });</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">Server</span>.<span class="cm-property">bind</span>(<span class="cm-string">"open"</span>, <span class="cm-keyword">function</span>() {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">log</span>(<span class="cm-string">"Connected."</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp;  });</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">Server</span>.<span class="cm-property">bind</span>(<span class="cm-string">"close"</span>, <span class="cm-keyword">function</span>(<span class="cm-def">data</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">log</span>(<span class="cm-string">"Disconnected."</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp;  });</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">Server</span>.<span class="cm-property">bind</span>(<span class="cm-string">"message"</span>, <span class="cm-keyword">function</span>(<span class="cm-def">payload</span>) {</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">log</span>(<span class="cm-variable-2">payload</span>);</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp;  });</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">Server</span>.<span class="cm-property">connect</span>();</span></pre>
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;">}());</span></pre>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 754px;"></div>
+    <div class="CodeMirror-gutters" style="display: none; height: 754px;"></div>
+    </div>
+    </div>
+    </pre>
+    </section>
+    <hr />
+    <section>
+    <h3>
+      <a id="пример-чат"></a>
+      Пример: Чат
+      <sup><a href="#dfref-footnote-9" id="ref-footnote-9">[9]</a></sup>
+    </h3>
+    <p>
+      Примерът с калкулатора показва само как работи WebSocket комуникацията без да използва силните страни на
+      протокола. Ще разгледаме още едно типично приложенение на WebSocket - чат в реално време между няколко
+      потребителя.
+    </p>
+    <p>
+      Всичко се случва напълно аналогично на калкулатора с изключение на 2 модификации.
+    </p>
+    <p>
+      Едната разлика е, че сме добавили методи, които се изпълняват, когато клиент се свърже със WebSocket
+      сървъра или прекъсне връзката.
+    </p>
+    <p>
+      Втората разлика е, че при получаване на съобщение от един потребител го препращаме към всички останали, без
+      да сме получили заявка от тях. Това се случва с <code>foreach</code> цикъла, който итерира
+      всички клиенти онлайн и на всеки различен от изпращача препраща съобщението на изпращача. Преди да се случи
+      това се прави проверка дали има други клиенти свързани в момента и ако няма се извежда съобщение, че няма
+      други потребители онлайн.
+    </p>
+    <h4>
+      <a id="serverphp-2"></a>server.php
+    </h4>
+    <pre spellcheck="false" class="fences end-block ty-contain-cm modeLoaded"
+      style="break-inside: unset;"><div class="CodeMirror cm-s-inner CodeMirror-wrap"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 0px; left: 4px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-operator">&lt;?</span><span class="cm-variable">php</span></span></pre>
+    </div>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-builtin">set_time_limit</span>(<span class="cm-number">0</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">require</span> <span class="cm-string">"class.PHPWebSocket.php"</span>;</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Извиква се за всяко получено съобщение с аргументи ID на клиента и съобщение, което е изпратил</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">function</span> <span class="cm-def">wsOnMessage</span>(<span class="cm-variable-2">$clientID</span>, <span class="cm-variable-2">$message</span>, <span class="cm-variable-2">$messageLength</span>, <span class="cm-variable-2">$binary</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">global</span> <span class="cm-variable-2">$Server</span>;</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$ip</span> <span class="cm-operator">=</span> <span class="cm-builtin">long2ip</span>(<span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsClients</span>[<span class="cm-variable-2">$clientID</span>][<span class="cm-number">6</span>]);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-comment">// Проверка колко потребителя има в момента свързани със сървъра</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">if</span> (<span class="cm-builtin">sizeof</span>(<span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsClients</span>) <span class="cm-operator">==</span> <span class="cm-number">1</span> {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsSend</span>(<span class="cm-variable-2">$clientID</span>, <span class="cm-string">"Няма други потребители онлайн"</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp;  }</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">else</span> {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-comment">// Изпращане на съобщението до всеки потребител различен от изпращача</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">foreach</span> (<span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsClients</span> <span class="cm-keyword">as</span> <span class="cm-variable-2">$id</span> <span class="cm-operator">=&gt;</span> <span class="cm-variable-2">$client</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">if</span> (<span class="cm-variable-2">$id</span> <span class="cm-operator">!=</span> <span class="cm-variable-2">$clientID</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsSend</span>(<span class="cm-variable-2">$id</span>, <span class="cm-string">"</span><span class="cm-variable-2">$clientID</span> <span class="cm-string">(</span><span class="cm-variable-2">$ip</span><span class="cm-string">) каза: \"</span><span class="cm-variable-2">$message</span><span class="cm-string">\""</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span>}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span>}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp;  }</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;">}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Изпълянва при включване на нов клиент към WebSocket сървъра</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">function</span> <span class="cm-def">wsOnOpen</span>(<span class="cm-variable-2">$clientID</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">global</span> <span class="cm-variable-2">$Server</span>;</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$ip</span> <span class="cm-operator">=</span> <span class="cm-builtin">long2ip</span>(<span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsClients</span>[<span class="cm-variable-2">$clientID</span>][<span class="cm-number">6</span>]);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">log</span>(<span class="cm-string">"</span><span class="cm-variable-2">$ip</span> <span class="cm-string">(</span><span class="cm-variable-2">$clientID</span><span class="cm-string">) влезе в чата."</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-comment">// Всеки друг вече включен клиент се уведомява за новият клиент</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">foreach</span> (<span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsClients</span> <span class="cm-keyword">as</span> <span class="cm-variable-2">$id</span> <span class="cm-operator">=&gt;</span> <span class="cm-variable-2">$client</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">if</span> (<span class="cm-variable-2">$id</span> <span class="cm-operator">!=</span> <span class="cm-variable-2">$clientID</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsSend</span>(<span class="cm-variable-2">$id</span>, <span class="cm-string">"</span><span class="cm-variable-2">$clientID</span> <span class="cm-string">(</span><span class="cm-variable-2">$ip</span><span class="cm-string">) влезе в чата"</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span>}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span>}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;">}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Изпълнява се когато един клиент напусне връзката</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">function</span> <span class="cm-def">wsOnClose</span>(<span class="cm-variable-2">$clientID</span>, <span class="cm-variable-2">$status</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">global</span> <span class="cm-variable-2">$Server</span>;</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$ip</span> <span class="cm-operator">=</span> <span class="cm-builtin">long2ip</span>(<span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsClients</span>[<span class="cm-variable-2">$clientID</span>][<span class="cm-number">6</span>]);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">log</span>(<span class="cm-string">"</span><span class="cm-variable-2">$ip</span> <span class="cm-string">(</span><span class="cm-variable-2">$clientID</span><span class="cm-string">) излезе от чата."</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-comment">// Всеки клиент се уведомява, че даденият клиент е напуснал връзката</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-keyword">foreach</span> (<span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsClients</span> <span class="cm-keyword">as</span> <span class="cm-variable-2">$id</span> <span class="cm-operator">=&gt;</span> <span class="cm-variable-2">$client</span>) {</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-tab" role="presentation" cm-text="	">    </span><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsSend</span>(<span class="cm-variable-2">$id</span>, <span class="cm-string">"</span><span class="cm-variable-2">$clientID</span> <span class="cm-string">(</span><span class="cm-variable-2">$ip</span><span class="cm-string">) излезе от чата."</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-tab" role="presentation" cm-text="	">    </span>}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;">}</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Инициализиране на WebSocket сървър</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable-2">$Server</span> <span class="cm-operator">=</span> <span class="cm-keyword">new</span> <span class="cm-variable">PHPWebSocket</span>();</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Задаване кои функции да се извикат при получаване на ново съобщение, влизане или излизане на клиент от чата</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">bind</span>(<span class="cm-string">"message"</span>, <span class="cm-string">"wsOnMessage"</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">bind</span>(<span class="cm-string">"open"</span>, <span class="cm-string">"wsOnOpen"</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">bind</span>(<span class="cm-string">"close"</span>, <span class="cm-string">"wsOnClose"</span>);</span></pre>
+    <div class="" style="position: relative;">
+      <pre class=" CodeMirror-line "
+        role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">// Стартиране на сървъра на локалният хост на порт 9300</span></span></pre>
+    </div>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable-2">$Server</span><span class="cm-operator">-&gt;</span><span class="cm-variable">wsStartServer</span>(<span class="cm-string">"127.0.0.1"</span>, <span class="cm-number">9300</span>);</span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre>
+    <pre class=" CodeMirror-line "
+      role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-operator">?&gt;</span></span></pre>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 1658px;"></div>
+    <div class="CodeMirror-gutters" style="display: none; height: 1658px;"></div>
+    </div>
+    </div>
+    </pre>
+    </section>
+    <hr />
+    <section>
+    <h2>
+      <a id="използвани-ресурси"></a>Използвани ресурси
+    </h2>
+    <div>
+      <div><span>1. </span>WebSocket - <a href="https://en.wikipedia.org/wiki/WebSocket"
+          target="_blank">https://en.wikipedia.org/wiki/WebSocket</a>, последно посетен на 07.04.2020<a id="dfref-footnote-1" href="#ref-footnote-1"
+          title="back to document">↩</a> <a id="dfref-footnote-1-1" href="#ref-footnote-1-1"
+          title="back to document">↩</a></div>
+      <div><span>2. </span>The WebSocket Protocol <a href="https://tools.ietf.org/html/rfc6455"
+          target="_blank">https://tools.ietf.org/html/rfc6455</a>, последно посетен на 07.04.2020<a id="dfref-footnote-2" href="#ref-footnote-2"
+          title="back to document">↩</a> <a id="dfref-footnote-2-1" href="#ref-footnote-2-1"
+          title="back to document">↩</a></div>
+      <div><span>3. </span>Browser support table for WebSocket<a href="https://caniuse.com/#feat=websockets"
+          target="_blank">https://caniuse.com/#feat=websockets</a>, последно посетен на 07.04.2020<a id="dfref-footnote-3" href="#ref-footnote-3"
+          title="back to document">↩</a></div>
+      <div><span>4. </span>WebSocket API <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+          target="_blank">https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API</a>, последно посетен на 07.04.2020<a id="dfref-footnote-4"
+          href="#ref-footnote-4" title="back to document">↩</a>
+      </div>
+      <div><span>5. </span>WebScoket Security <a href="https://devcenter.heroku.com/articles/websocket-security"
+          target="_blank">https://devcenter.heroku.com/articles/websocket-security</a>, последно посетен на 07.04.2020<a id="dfref-footnote-5"
+          href="#ref-footnote-5" title="back to document">↩</a> <a id="dfref-footnote-5-1" href="#ref-footnote-5-1"
+          title="back to document">↩</a> <a id="dfref-footnote-5-2" href="#ref-footnote-5-2"
+          title="back to document">↩</a> <a id="dfref-footnote-5-3" href="#ref-footnote-5-3"
+          title="back to document">↩</a></div>
+      <div><span>6. </span>How to create a secure WebSocket connection <a href="https://phpbuilder.com/how-to-create-a-secure-websocket-connection/"
+          target="_blank">https://phpbuilder.com/how-to-create-a-secure-websocket-connection/</a>, последно посетен на 07.04.2020<a id="dfref-footnote-6"
+          href="#ref-footnote-6" title="back to document">↩</a> <a id="dfref-footnote-6-1" href="#ref-footnote-6-1"
+          title="back to document">↩</a></div>
+      <div><span>7. </span> <a href="http://socketo.me/" target="_blank">http://socketo.me/</a>, последно посетен на 07.04.2020<a id="dfref-footnote-7"
+          href="#ref-footnote-7" title="back to document">↩</a></div>
+      <div><span>8. </span>Creating realtime applications with php and WebSockets <a href="https://phpbuilder.com/creating-real-time-applications-with-php-and-websockets/"
+          target="_blank">https://phpbuilder.com/creating-real-time-applications-with-php-and-websockets/</a>, последно посетен на 07.04.2020<a
+          id="dfref-footnote-8" href="#ref-footnote-8" title="back to document">↩</a>
+      </div>
+      <div><span>9. </span>WebSocket implementation in PHP <a href="https://github.com/Flynsarmy/PHPWebSocket-Chat/blob/master/server.php"
+          target="_blank">https://github.com/Flynsarmy/PHPWebSocket-Chat/blob/master/server.php</a>, последно посетен на 07.04.2020<a
+          id="dfref-footnote-9" href="#ref-footnote-9" title="back to document">↩</a>
+      </div>
+    </div>
+    </section>
+    </div>
+  </main>
+</body>
+</html>

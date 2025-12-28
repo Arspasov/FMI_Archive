@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Javascript Homework</title>
+        <meta charset="UTF-8"/>
+        <script src="validation.js"></script>
+    </head>
+    <body>
+        <section class="register-form">
+            <fieldset class="register-form-fieldset">
+                <form class="register-form-content" name="form-for-register" onsubmit="return validateForm()" method="post">
+                    <input type="text" id="username" class="input-field first-field required" name="username" placeholder="Username" required/>
+                    <input type="text" id="name" class="input-field required" name="name" placeholder="Name" required/>
+                    <input type="text" id="family-name" class="input-field required" name="family-name" placeholder="Family name" required/>
+                    <input type="text" id="email" class="input-field required" name="email" placeholder="Email" required/>
+                    <input type="password" id="password" class="input-field required" name="password" placeholder="Password" required/>
+                    <input type="text" id="street" class="input-field" name="street" placeholder="Street"/> 
+                    <input type="text" id="city" class="input-field" name="city" placeholder="City"/> 
+                    <input type="text" id="postal-code" class="input-field" name="postal-code" placeholder="Postal Code"/> 
+                    <input type="submit" id="register-btn" class="submit" value="register"/>              
+                </form>
+            </fieldset>
+        </section>
+    </body>
+</html>

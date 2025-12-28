@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset = "UTF-8"/>
+
+        <title>Forms Demo</title>
+    </head>
+
+    <body> 
+        <form method="POST">
+            <fieldset>
+            <label for="first_name">Име:  </label>
+            <input id="first_name" type="text" placeholder="Име" name="fitst_name" required autofocus/>
+            <label for="password">Пароли: </label>
+            <input id="password" type="password" placeholder="Име" name="password" pattern="[A-Za-z0-9]{5,10}"/>
+            <label for="email">Имейли: </label>
+            <input id="email" type="email" placeholder="name@example.com" name="email"/>
+            <label for="password">Пароли: </label>
+            <input id="password" type="password" placeholder="Име" name="password"/>
+            <label>Disabled</label>
+            <input type="text" disabled/>
+            </fieldset>
+
+            <fieldset>
+                <legend>Обща информация</legend>
+                <label>Пол</label>
+                <br />
+                <label for="female">Жена</label>
+                <input id="female" type="radio" name="gender" value="F"/>
+                <label for="male">Мъж</label>
+                <input id="male" type="radio" name="gender" value="M"/>
+
+                <legend>Образование</legend>
+                <label for="school">Средно</label>
+                <input id="high-school" type="checkbox" name="education" value="High school"/>
+                <label for="bachelor">Бакалавър</label>
+                <input id="bachelor" type="checkbox" name="education" value="Bachelor"/>
+                <label for="master">Магистър</label>
+                <input id="master" type="checkbox" name="education" value="Master"/>
+                <br />
+                <textarea placeholder="Въведи текст"></textarea>
+                <br />
+                <label>Местоживеене</label>
+                <br />
+                <select name="city">
+                    <optgroup label="Държава">
+                        <option value="BG">България</option>
+                        <option value="USA">САЩ</option>
+                        <option value="CAN">Канада</option>
+                    </optgroup>
+
+                    <optgroup label="Градове">
+                        <option value="BG">София</option>
+                        <option value="USA">Ню Йорк</option>
+                        <option value="CAN">Онтарио</option>
+                    </optgroup>
+                </select>
+            </fieldset>
+
+            <input type="submit" value="Изпрати"/>
+        </form>
+    </body>
+</html>

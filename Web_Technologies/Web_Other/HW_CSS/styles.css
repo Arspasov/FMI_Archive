@@ -1,0 +1,90 @@
+* {
+    font-size: 20px;
+}
+
+.register_form {
+	position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 90%;
+    height: 90%;
+	max-width: 423px;
+    max-height: 398px;
+	padding: 60px 70px 90px 70px;
+	background-color: rgba(222,253,241,255);   
+    border: 1px solid rgba(184,193,203,255);
+    border-left: 2px solid rgba(228,234,241,255);
+    border-right: 0;
+}
+
+.register_form_fieldset {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.register_form_content {
+    display:block;
+    padding: 31px;
+    border: 1px solid rgba(85,141,61,255);
+}
+
+.first_field {
+    margin-top: 0px !important;
+}
+
+.input_field {
+	display: block; 
+    padding: 1.5% 0 1.5% 2%;
+	margin-top: 12px;
+	width: 352px;
+    height:23.14px;
+    border: 2px solid rgba(200,214,201,255);
+}
+
+.select_field {
+    display: block; 
+    padding: 2% 0 2% 2%;
+	margin-top: 12px;
+    color: rgba(4,4,4,255);
+    border: 2px solid rgba(200,214,201,255);
+    width: 363px;
+    height:38px;
+    font-size: 16px;
+}
+
+.select_field:focus {
+    background-image:
+    linear-gradient(45deg, gray 0%, transparent 100%),
+    linear-gradient(135deg, transparent 100%, gray 0%),
+    linear-gradient(to right, rgb(216, 210, 210), rgb(216, 210, 210));
+    background-position: calc(100% - 15px) 1em, calc(100% - 20px) 1em, 100% 0;
+    background-size: 0px 0px, 0px 0px, 1.25em 2.5em;
+    background-repeat: no-repeat;
+}
+
+.submit {
+    margin-top: 12px;
+    width: 363px;
+    padding: 0.3rem;
+    color: rgba(90,145,68,255);
+    background-color: rgba(207,231,217,255);
+    border: 2px solid rgba(187,201,186,255);
+    height:38px;
+    
+}
+
+.submit:hover {
+    background-color: rgba(85,141,61,255);
+    color: rgba(174,224,212,255);
+    cursor: pointer;
+}
+
+.input_field:hover, .select-field:hover {
+    border: 2px solid rgba(121,160,107,255);
+}

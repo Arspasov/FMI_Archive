@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link rel="stylesheet" href="css/styles.css"/>
+        <title>
+            Микроуслуги
+        </title>
+    </head>
+    <body>
+        <ul class="navigation">
+            <li class="nav-parent" data-link="intro"> <a href="#intro"> Какво са Микроуслугите? </a> </li>
+            <li class="nav-parent" data-link="information"> <a href="#information"> Как работят Микроуслугите? </a> </li>
+            <li class="nav-parent" data-link="comparison"> <a href="#comparison"> Микроуслуги срещу монолитна архитектура </a> </li>
+            <li class="nav-parent" data-link="cloud"> <a href="#cloud"> Микроуслуги и облачни услуги </a> </li>
+            <li class="nav-parent" data-link="benefits"> <a href="#benefits"> Ползи от използването на микроуслуги </a> </li>
+            <li class="nav-child" data-link="scalability"> <a href="#scalability">  Скалируемост </a> </li>
+            <li class="nav-child" data-link="reusability"> <a href="#reusability"> Повторна употреба </a> </li>
+            <li class="nav-child" data-link="detecting-errors"> <a href="#detecting-errors"> Устойчиви системи </a> </li>
+            <li class="nav-child" data-link="changability"> <a href="#changability"> Минимизиран риск от промяна </a> </li>
+            <li class="nav-child" data-link="deployment"> <a href="#deployment">  Лесни за внедряване </a> </li>
+            <li class="nav-child" data-link="understandability"> <a href="#understandability"> По-прости за разбиране </a> </li>
+            <li class="nav-child" data-link="flexibility"> <a href="#flexibility"> Гъвкавост </a> </li>
+            <li class="nav-parent" data-link="negatives"> <a href="#negatives"> Предизвикателства на архитектурата на микроуслугите </a> </li>
+            <li class="nav-parent" data-link="sources"> <a href="#sources">Източници</a> </li>
+            
+        </ul>
+
+        <main class="main-content" >
+        <header class="title">
+            <h1> Микроуслуги </h1>
+        </header>     
+
+        <section class="intro-section">               
+            <article>
+                <header id="intro" class="section-title">
+                    <h1> 
+                        Какво са Микроуслугите? 
+                        <a class="resource_link" href="#link2">[2]</a>
+                    </h1>
+                </header>
+                <p>
+                    Те са архитектурен стил, който структурира приложение като колекция от услуги, които са : 
+                </p>
+
+                <ul class="list">
+                    <li> Изключително поддържани и тествани </li>
+                    <li> Слабо свързани </li>
+                    <li> Организирани около бизнес възможностите </li>
+                    <li> Собственост на малък екип </li>
+                </ul>
+
+                <p>
+                    Архитектура на микроуслугите позволява бърза, честа и надеждна доставка на големи, сложни приложения.
+                </p>
+                <p>
+                    Микроуслугите са архитектурен модел за разбиване на софтуера на различни компоненти, организирани около бизнес възможностите.
+                </p>
+                <p> 
+                    Трудно е да се обсъждат микроуслугите, без да се обърне внимание и на монолитите. 
+                    </p>
+                    <p>
+                    Монолитите обикновено са n-степенни архитектури, които свързват услугите на бизнес логиката заедно и често споделят една, по-голяма база данни. Няма нищо лошо по своята същност в монолитните архитектури, но има компромиси при избора на този модел пред друг като микроуслуги, които обикновено се използват за отстраняване на много от недостатъците на монолита.
+                 </p>
+
+                 <figure>
+                    <img id = "MicrocervicesFigure"src="images/Microservices.jpg"/>
+                </figure>
+            </article>
+        </section>
+
+        <div class="divider"></div>
+        <section class="information-section">      
+            <hr/>          
+            <article>
+                <header id="information" class="section-title">
+                    <h1> Как работят микроуслугите? 
+                    <a class="resource_link" href="#link1">[1]</a>
+                    <a class="resource_link" href="#link5">[5]</a>
+                </h1>
+                </header>
+                <p>
+                    В архитектурата на микроуслугите приложението е разделено на услуги. Всяка услуга изпълнява уникален процес и обикновено управлява собствена база данни. Услугата може да генерира сигнали, данни в журнала, да поддържа потребителски интерфейси (UI), да обработва идентификацията или удостоверяването на потребителя и да изпълнява други различни други задачи. 
+                </p>
+
+                <p>
+                    Парадигмата на микроуслугите предоставя на екипите за разработване по-децентрализиран подход към изграждането на софтуер. Всяка услуга може да бъде изолирана, преустроена, преразпределена и управлявана независимо. Например, ако дадена програма не генерира правилно отчети, ИТ персоналът може да проследи проблема до конкретна услуга и след това да тества, рестартира, коригира и преразпредели тази услуга, ако е необходимо, независимо от други услуги.
+                </p>
+            </article>
+        </section>
+
+        <section class="comparison-section">      
+            <hr/>          
+            <article>
+                <header id="comparison" class="section-title">
+                    <h1>
+                         Микроуслуги срещу монолитна архитектура 
+                        <a class="resource_link" href="#link5">[5]</a>
+                    </h1>
+                </header>
+                <p>
+                    При монолитна архитектура целият код е в един основен изпълним файл. Това може да бъде по-трудно при отстраняване на неизправности, тестване и актуализиране, тъй като проблем в кодовата база може да се намира навсякъде в софтуера. Необходими са повече и по-продължителни тестове поради количеството на включен монолитен код. Също така, всяка малка промяна или актуализация в монолитно приложение изисква организацията да изгради и внедри изцяло нова версия на приложението. Като цяло, монолитното разработване на приложения включва значително планиране, подготовка, време и разходи.                
+                </p>
+
+
+                <p>
+                    Архитектурите на микроуслугите предлагат по-бързо разработване и внедряване на софтуер в сравнение с монолитната софтуерна архитектура, което подобрява гъвкавостта на бизнеса. Микроуслугите могат да улеснят тестването и внедряването на промените. Разделянето на услугите подобрява изолирането на грешки - ако възникне проблем в софтуера, дефектната услуга може да бъде изолирана, отстранена, тествана и преразпределена без необходимост от регресионно тестване на цялото приложение, както при традиционните монолитни архитектури на приложения.
+                </p>
+
+                <p>
+                    Микроуслугите обаче не са без управление. Архитектурата на микроуслугите разделя всяка услуга от останалите и може да е трудно да се управляват всички части на цялото. Например, необходимо е внимателно наблюдение и управление, за да се проследи наличността и производителността на всички компонентни услуги, работещи в приложението за микросервизи.
+                </p>
+
+                <p>
+                    Големите и централизирани системи могат да представляват множество предизвикателства. Архитектурата на микросервизи е алтернативен стил, който се съчетава добре със съвременните практики за разработка.
+                </p>
+
+                <figure>
+                    <img id = "ComparisonIMG"src="images/Comparison.png"/>
+                </figure>
+            </article>
+        </section>
+
+        <section class="comparison-section">      
+            <hr/>          
+            <article>
+                <header id="comparison" class="section-title">
+                    <h1>
+                         Микроуслуги и DevOps
+                        <a class="resource_link" href="#link4">[4]</a>
+                        <a class="resource_link" href="#link5">[5]</a>
+                     </h1>
+                </header>
+
+                <figure>
+                    <img src="images/DevOps4.png"/>
+                </figure>
+
+                <p>
+                    DevOps комбинира задачи между екипи за приложения и системни операции. Повишената комуникация между разработчиците и оперативния персонал позволява на IT екип да създава и управлява по-добре инфраструктура. Разработчиците и екипите по приложения могат да управляват бази данни, сървъри, софтуер и хардуер, използвани в производството.               
+                </p>
+
+                <p>
+                     Поддръжката на жизнения цикъл на микроуслугите изисква работа в екип и сътрудничество между екипите за разработка и операции, което се поддава на начина, по който работят екипите на DevOps. Опитните екипи на DevOps са добре оборудвани да използват архитектури от тип микроуслуги в проекти за разработка на софтуер.                
+                </p>
+
+                <p>
+                    Но друг начин за разглеждане на връзката между микроуслугите и DevOps е, че архитектурите на микроуслугите всъщност изискват DevOps, за да бъдат успешни. Докато монолитните приложения имат редица недостатъци, които бяха обсъдени по-рано в тoзи реферат, те имат предимството да не са сложна разпределена система с множество движещи се части и независими технологични стекове
+                </p>
+            </article>
+        </section>
+
+        <section class="cloud-section">      
+            <hr/>          
+            <article>
+                <header id="cloud" class="section-title">
+                    <h1>
+                         Микроуслуги и облачни услуги
+                         <a class="resource_link" href="#link4">[4]</a>
+                         </h1>
+                </header>
+                <p>
+                    Микроуслугите не са непременно свързани изключително с облачните изчисления, но има няколко важни причини, поради които те толкова често вървят заедно – причини, които надхвърлят това, че микроуслугите са популярен архитектурен стил за нови приложения и облакът е популярна дестинация за хостинг за нови приложения.                
+                </p>
+
+                <p>
+                    Сред основните предимства на архитектурата на микроуслугите са ползите от използването и разходите, свързани с разгръщането и мащабирането на компоненти поотделно.                 
+                </p>
+
+                <p>
+                    Второ, и може би по-важно, друго основно предимство на микроуслугите е, че всеки отделен компонент може да приеме стека, най-подходящ за неговата конкретна работа. Разпространението на стека може да доведе до сериозна сложност и допълнителни разходи, когато го управлявате сами, но консумирането на поддържащия стек, тъй като облачните услуги може драстично да сведе до минимум предизвикателствата при управлението. Казано по друг начин, макар че не е невъзможно да развиете собствената си инфраструктура за микроуслуги, не е препоръчително, особено когато тепърва започвате.
+                </p>
+
+                <figure>
+                    <img src="images/cloud1.jpeg"/>
+                </figure>
+            </article>
+        </section>
+
+        <section class="benefits-section">
+            <hr/>                 
+            <article>
+                <header id="benefits" class="section-title">
+                    <h1>
+                         Ползи от използването на микроуслуги
+                         <a class="resource_link" href="#link3">[3]</a>
+                         </h1>
+                </header>
+            </article>
+
+            <section class="scalability-section">
+                <article>
+                    <header id="scalability">
+                        <h1 class="mini-section-title"> Скалируемост  </h1>
+                    </header>
+                    - Позволява на критичните за производителността компоненти да се мащабират независимо от останалата част от системата
+
+                    <figure>
+                        <img src="images/ScalabilityNew.jpg"/>
+                    </figure>
+                </article>
+            </section>
+
+            <section class="reusability-section">
+                <article>
+                    <header id="reusability">
+                        <h1 class="mini-section-title"> Повторна употреба  </h1>
+                    </header>
+                    - Лесно е споделянето на малки услуги като системи за плащане или login.
+
+                </article>
+            </section>
+
+            <section class="detecting-errors-section">
+                <article>
+                    <header id="detecting-errors">
+                        <h1 class="mini-section-title"> Устойчиви системи </h1>
+                    </header>
+                    <p>
+                     - Когато един тест или услуга се повреди, то бързо се изолира чрез използването на микроуслуги
+                    </p>
+                    <p>
+                     - Неизправностите в компонент не засягат непременно останалата част от приложението. 
+                    </p>
+                     <p>
+                     - В съчетание с изящни модели на деградация , може да помогне системите да станат по-устойчиви и да се справят по-добре с повреда.
+                    </p>
+                     <figure>
+                        <img src="images/ResillientSystemsNew.jpg"/>
+                    </figure>
+                </article>
+            </section>
+
+            <section class="changability-section">
+                <article>
+                    <header id="changability">
+                        <h1 class="mini-section-title"> Минимизиран риск от промяна  </h1>
+                    </header>
+                     - Може да променяте технологии и езици в движение без риск.
+                </article>
+            </section>
+
+            <section class="deployment">
+                <article>
+                    <header id="deployment">
+                        <h1 class="mini-section-title"> Лесни за внедряване </h1>
+                    </header>
+                <p>
+                    - Внедряване на малки части, без да засяга други услуги.
+                </p>
+                <p>
+                    - Критичните части на системата могат да се разработят и да бъдат внедрени по-бързо от останалите
+                </p>
+                    <p>
+                    - По-малко изграждане внедряване и тестване за всяка версия, тъй като промените не засягат цялата система.
+                </p>
+                    <figure>
+                        <img src="images/AgilityNew.jpg"/>
+                    </figure>
+                </article>
+            </section>
+
+            <section class="understandability-section">
+                <article>
+                    <header id="understandability">
+                        <h1 class="mini-section-title"> По-прости за разбиране  </h1>
+                    </header>
+                    - Следването на кода е по-лесно, тъй като функцията е изолирана и по-малко зависима
+
+                </article>
+            </section>
+
+            <section class="flexibility-section">
+                <article>
+                    <header id="flexibility">
+                        <h1 class="mini-section-title"> Гъвкавост   </h1>
+                    </header>
+                    - Като слабо свързани компоненти, микроуслугите могат да бъдат внедрени с помощта на различни технологии и платформи, ако е необходимо, в зависимост от изискванията.
+
+                    <figure>
+                        <img src="images/FlexibilityNew.jpg"/>
+                    </figure>
+                </article>
+            </section>
+        </section>
+
+        <section class="negatives-section">      
+            <hr/>          
+            <article>
+                <header id="negatives" class="section-title">
+                    <h1> 
+                        Предизвикателства на архитектурата на микроуслугите 
+                        <a class="resource_link" href="#link3">[3]</a>
+                        <a class="resource_link" href="#link5">[5]</a>
+                     </h1>
+                </header>
+                <p>
+                    Микроуслугите имат и недостатъци , като например:                
+                </p>
+
+                <ul class="list">
+                    <li> Потенциално твърде голяма детайлност </li>
+                    <li> Полагане на допълнителни усилия за проектиране на комуникацията между услугите </li>
+                    <li> Комплексно тестване </li>
+                    <li> Латентност при интензивна употреба </li>
+                    <li>Допълнително управление и контрол</li>
+                    <li>Тъй като е внедрена система, тя може да доведе до дублиране на усилията</li>
+                    <li>Когато броят на услугите се увеличи, интеграцията и управлението на цели продукти могат да станат сложни</li>
+                    <li>Поради разпределеното внедряване, тестването може да стане сложно и досадно</li>
+                </ul>
+               
+            </article>
+        </section>
+
+        <section class="sources-section">
+            <hr/>
+            <article>
+                <header id="sources" class="section-title">
+                    <h1> Източници </h1>
+                </header>
+                <ul class="link-description">
+                    <li id="link1"><strong>[1] ACM SELECTS, <span class="source-link-title">"Getting Started With Microservices"</span>, последно актуализиран 03-2021, последно посетен на 12-04-2022, линк : </strong> <a href="https://selects.acm.org/selections/getting-started-with-microservices" class="sources-link" target="_blank"> https://selects.acm.org/selections/getting-started-with-microservices </a> </li>
+
+                    <li id="link2"><strong>[2] Microservice Architecture, <span class="source-link-title">"What are microservices? "</span>, последно посетен на 12-04-2022, линк : </strong> <a href="https://microservices.io/" class="sources-link" target="_blank">https://microservices.io/ </a> </li>
+
+                    <li id="link3"><strong>[3] SMARTBEAR, <span class="source-link-title">"Microservices"</span>, последно посетен на 13-04-2022, линк : </strong>  <a href="https://smartbear.com/solutions/microservices/" class="sources-link" target="_blank"> https://smartbear.com/solutions/microservices/</a></li>
+
+                    <li id="link4"><strong>[4] IBM Cloud Learn Hub, <span class="source-link-title">"What are microservices?"</span>, последно посетен на 13-04-2022, линк : </strong> <a href="https://www.ibm.com/cloud/learn/microservices" class="sources-link" target="_blank"> https://www.ibm.com/cloud/learn/microservices</a> </li>
+
+                    <li id ="link5"><strong>[5] TechTarget, <span class="source-link-title">"What are microservices, and what is a microservices architecture?"</span>, последно посетен на 13-04-2022, линк : </strong> <a href="https://www.techtarget.com/searchapparchitecture/definition/microservices" class="sources-link" target="_blank"> https://www.techtarget.com/searchapparchitecture/definition/microservices</a> </li>
+
+                    <li id="link6"><strong>[6] OReilly - Software Architecture - Microservices, <span class="source-link-title">"Microservices: A quick and simple definition"</span>, последно посетен на 14-04-2022, линк : </strong>  <a href="https://www.oreilly.com/content/a-quick-and-simple-definition-of-microservices/" class="sources-link" target="_blank"> https://www.oreilly.com/content/a-quick-and-simple-definition-of-microservices/</a> </li>
+                </ul>
+            </article>
+        </section>
+        </main>
+    </body>
+    </html>
