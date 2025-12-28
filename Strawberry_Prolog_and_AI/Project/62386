@@ -1,0 +1,72 @@
+?-
+	
+	window(class(rock_paper_scissors_func), title("Rock Paper Scissors"),
+ pos(100,100), size(600,500)).
+
+	rock_paper_scissors_func(init) :-
+		button( class(rock_class), text("rock"), pos(20,20), size(80,50) ),
+		button( class(paper_class), text("paper"), pos(100,20), size(80,50) ),
+		button( class(scissors_class), text("scissors"), pos(180,20), size(80,50) ).
+
+	rock_class(press) :-
+		FFigure := 1, % rock
+		new_icon(FFigure),
+		update_window(_),
+		Done is result(FFigure).
+	paper_class(press) :-
+		FFigure := 2, % paper
+		new_icon(FFigure),
+		update_window(_),
+		Done is result(FFigure).
+	scissors_class(press) :-
+		FFigure := 0, % scissors
+		new_icon(FFigure),
+		update_window(_),
+		Done is result(FFigure).
+
+	Result is result(int Figure):-		%The function of the game,
+		AI := random(3),				%it decides the outcome.
+		(AI=\=0->
+			(AI=:=1->
+				new_AI_icon(AI),
+				update_window(_)
+			else
+				new_AI_icon(AI),
+				update_window(_)
+			)
+		else
+			new_AI_icon(AI),
+			update_window(_)),
+
+		(Figure=:=AI->
+			message("Result","Draw",i)),
+		(Figure=:=1->
+			(AI=:=0->
+				message("Result","You win",i)
+			else
+			(AI=:=2->
+				message("Result", "You lose",i)))),
+		(Figure=:=2->
+			(AI=:=1->
+				message("Result","You win",i)
+			else
+			(AI=:=0->
+				message("Result","You lose",i)))),
+		(Figure=:=0->
+			(AI=:=2->
+				message("Result","You win",i)
+			else
+			(AI=:=1->
+				message("Result","You lose",i)))).
+
+
+	%This opens the images of the given object:
+
+	new_icon(1) :- icon( file("Images/rock.ico"), pos(10,150) ).
+	new_icon(2) :- icon( file("Images/paper.ico"), pos(10,150) ).
+	new_icon(0) :- icon( file("Images/scissors.ico"), pos(10,150) ).
+
+	new_AI_icon(1) :- icon( file("Images/rock.ico"), pos(300,150) ).
+	new_AI_icon(2) :- icon( file("Images/paper.ico"), pos(300,150) ).
+	new_AI_icon(0) :- icon( file("Images/scissors.ico"), pos(300,150) ).
+
